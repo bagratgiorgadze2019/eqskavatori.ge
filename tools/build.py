@@ -472,8 +472,13 @@ def llms(all_md):
     for s in S:
         lines.append(f"- {s['en']['h1']} ({s['ka']['h1']}): {SITE}{svc_url(s, 'ka')} · {SITE}{svc_url(s, 'en')} · {SITE}{svc_url(s, 'ru')}")
     lines.append(f"- Guide — what can a mini excavator do: {SITE}/ka/{GUIDE['slug']['ka']}/ · {SITE}/en/{GUIDE['slug']['en']}/ · {SITE}/ru/{GUIDE['slug']['ru']}/")
-    lines += ["", "## Machine-readable copies", "", "Every page has a Markdown copy at <page>/index.md (also index.html.md). Full text of all pages: "
-              f"{SITE}/llms-full.txt", ""]
+    lines += ["", "## Markdown for AI (index.md on every page)", "",
+          "Every page on this site has a clean Markdown copy for AI assistants and LLMs — same content, no HTML, menus or scripts.",
+          "- Rule: add `index.md` to any page URL (also available as `index.html.md`). Each HTML page also links to it with `<link rel=\"alternate\" type=\"text/markdown\">`.",
+          f"- Example: [{SITE}/index.md]({SITE}/index.md) (Georgian home) · [{SITE}/en/index.md]({SITE}/en/index.md) · [{SITE}/ru/index.md]({SITE}/ru/index.md)",
+          f"- Example: [{SITE}/ka/mini-eqskavatoris-qiraoba/index.md]({SITE}/ka/mini-eqskavatoris-qiraoba/index.md) · [{SITE}/ru/arenda-mini-ekskavatora/index.md]({SITE}/ru/arenda-mini-ekskavatora/index.md)",
+          f"- Full text of all pages in one file: [llms-full.txt]({SITE}/llms-full.txt)",
+          f"- Sitemap of all pages with language alternates: [sitemap.xml]({SITE}/sitemap.xml)", ""]
     (ROOT / "llms.txt").write_text(re.sub(r"(?<![(\[])https?://[^\s)<>·]+", md_link, "\n".join(lines)), encoding="utf-8")
     (ROOT / "llms-full.txt").write_text(f"# {BRAND} — full text of all pages\n\n" + "\n\n---\n\n".join(all_md), encoding="utf-8")
 

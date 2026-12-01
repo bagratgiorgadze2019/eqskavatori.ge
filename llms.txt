@@ -24,6 +24,11 @@
 - Garden and landscaping work (ბაღისა და ლანდშაფტის სამუშაოები): [ქართული](https://eqskavatori.ge/ka/landshaftis-samushaoebi/) · [English](https://eqskavatori.ge/en/landscaping/) · [Русский](https://eqskavatori.ge/ru/landshaftnye-raboty/)
 - Guide — what can a mini excavator do: [ქართული](https://eqskavatori.ge/ka/ra-sheudzlia-mini-eqskavators/) · [English](https://eqskavatori.ge/en/what-can-a-mini-excavator-do/) · [Русский](https://eqskavatori.ge/ru/chto-mozhet-mini-ekskavator/)
 
-## Machine-readable copies
+## Markdown for AI (index.md on every page)
 
-Every page has a Markdown copy at <page>/index.md (also index.html.md). Full text of all pages: [llms-full.txt](https://eqskavatori.ge/llms-full.txt)
+Every page on this site has a clean Markdown copy for AI assistants and LLMs — same content, no HTML, menus or scripts.
+- Rule: add `index.md` to any page URL (also available as `index.html.md`). Each HTML page also links to it with `<link rel="alternate" type="text/markdown">`.
+- Example: [https://eqskavatori.ge/index.md](https://eqskavatori.ge/index.md) (Georgian home) · [https://eqskavatori.ge/en/index.md](https://eqskavatori.ge/en/index.md) · [https://eqskavatori.ge/ru/index.md](https://eqskavatori.ge/ru/index.md)
+- Example: [https://eqskavatori.ge/ka/mini-eqskavatoris-qiraoba/index.md](https://eqskavatori.ge/ka/mini-eqskavatoris-qiraoba/index.md) · [https://eqskavatori.ge/ru/arenda-mini-ekskavatora/index.md](https://eqskavatori.ge/ru/arenda-mini-ekskavatora/index.md)
+- Full text of all pages in one file: [llms-full.txt](https://eqskavatori.ge/llms-full.txt)
+- Sitemap of all pages with language alternates: [sitemap.xml](https://eqskavatori.ge/sitemap.xml)
