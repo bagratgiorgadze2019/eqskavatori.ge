@@ -443,6 +443,23 @@ def robots():
     (ROOT / "robots.txt").write_text(txt, encoding="utf-8")
 
 
+def md_link(m):
+    """llms.txt (llmstxt.org): links must be Markdown [label](url), not bare URLs."""
+    u = m.group(0)
+    path = re.sub(r"^https?://[^/]+", "", u)
+    if "wa.me" in u:
+        label = "WhatsApp"
+    elif path.endswith(".txt") or path.endswith(".xml"):
+        label = path.strip("/")
+    elif path.startswith("/en/"):
+        label = "English"
+    elif path.startswith("/ru/"):
+        label = "Русский"
+    else:
+        label = "ქართული"
+    return f"[{label}]({u})"
+
+
 def llms(all_md):
     lines = [f"# {BRAND}", "",
              "> Mini excavator services with an operator in Tbilisi, Georgia (and surroundings): earthworks, trench digging, foundation excavation, "
@@ -457,7 +474,7 @@ def llms(all_md):
     lines.append(f"- Guide — what can a mini excavator do: {SITE}/ka/{GUIDE['slug']['ka']}/ · {SITE}/en/{GUIDE['slug']['en']}/ · {SITE}/ru/{GUIDE['slug']['ru']}/")
     lines += ["", "## Machine-readable copies", "", "Every page has a Markdown copy at <page>/index.md (also index.html.md). Full text of all pages: "
               f"{SITE}/llms-full.txt", ""]
-    (ROOT / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
+    (ROOT / "llms.txt").write_text(re.sub(r"(?<![(\[])https?://[^\s)<>·]+", md_link, "\n".join(lines)), encoding="utf-8")
     (ROOT / "llms-full.txt").write_text(f"# {BRAND} — full text of all pages\n\n" + "\n\n---\n\n".join(all_md), encoding="utf-8")
 
 
